@@ -1,6 +1,4 @@
-# Personal site
 
-My portfolio and blog, built with [Astro](https://astro.build) and hosted on GitHub Pages.
 
 ## Running it locally
 
