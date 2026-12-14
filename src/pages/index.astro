@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { AUTHOR, TAGLINE } from '../consts';
+import { getPosts, getProjects } from '../utils';
+
+const recentPosts = (await getPosts()).slice(0, 3);
+const featuredProjects = (await getProjects()).filter((p) => p.data.featured);
+---
+
+<BaseLayout>
+	<section>
+		<h1>Hi, I'm {AUTHOR}.</h1>
+		<p class="lede">{TAGLINE}</p>
+		<p>
+			This is where I share <a href="/projects/">things I've built</a> and <a href="/blog/">things I've written</a>.
+			More <a href="/about/">about me</a>.
+		</p>
+	</section>
+
+	{
+		featuredProjects.length > 0 && (
+			<section>
+				<div class="section-header">
+					<h2>Featured projects</h2>
+					<a href="/projects/">All projects →</a>
+				</div>
+				<div class="card-grid">
+					{featuredProjects.map((project) => (
+						<ProjectCard project={project} />
+					))}
+				</div>
+			</section>
+		)
+	}
+
+	<section>
+		<div class="section-header">
+			<h2>Recent writing</h2>
+			<a href="/blog/">All posts →</a>
+		</div>
+		<PostList posts={recentPosts} />
+	</section>
+</BaseLayout>

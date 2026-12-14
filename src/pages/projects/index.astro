@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../utils';
+
+const projects = await getProjects();
+---
+
+<BaseLayout title="Projects" description="Things I've built.">
+	<h1>Projects</h1>
+	<p class="lede">Things I've built, big and small.</p>
+	<hr />
+	{
+		projects.length === 0 ? (
+			<p class="muted">Nothing here yet.</p>
+		) : (
+			<div class="card-grid">
+				{projects.map((project) => (
+					<ProjectCard project={project} />
+				))}
+			</div>
+		)
+	}
+</BaseLayout>

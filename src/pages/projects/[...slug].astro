@@ -1,0 +1,60 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+
+export async function getStaticPaths() {
+	const projects = await getCollection('projects');
+	return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+interface Props {
+	project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, description, date, tech, link, repo } = project.data;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={title} description={description}>
+	<article>
+		<header class="project-header">
+			<h1>{title}</h1>
+			<p class="lede">{description}</p>
+			<p class="meta">
+				<FormattedDate date={date} />
+				{link && <a href={link}>Live site ↗</a>}
+				{repo && <a href={repo}>Source code ↗</a>}
+			</p>
+			{
+				tech.length > 0 && (
+					<ul class="tags">
+						{tech.map((t) => (
+							<li>{t}</li>
+						))}
+					</ul>
+				)
+			}
+		</header>
+		<Content />
+	</article>
+	<p class="back-link"><a href="/projects/">← All projects</a></p>
+</BaseLayout>
+
+<style>
+	.project-header {
+		margin-bottom: 2.5rem;
+		padding-bottom: 1.5rem;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.25rem;
+		color: var(--muted);
+		font-size: 0.95rem;
+		margin-bottom: 0.75rem;
+	}
+</style>

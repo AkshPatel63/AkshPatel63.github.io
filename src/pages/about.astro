@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AUTHOR, SOCIAL_LINKS } from '../consts';
+---
+
+<BaseLayout title="About" description={`About ${AUTHOR}.`}>
+	<h1>About me</h1>
+	<p class="lede">A short line about who you are and what you care about.</p>
+	<hr />
+
+	<p>
+		Hi! I'm {AUTHOR}. This is placeholder text, so replace it with a few paragraphs about yourself:
+		what you're studying or working on, the kinds of problems you like, and what you're learning
+		right now.
+	</p>
+
+	<h2>What I'm working with</h2>
+	<ul>
+		<li>Languages you use</li>
+		<li>Frameworks and tools you like</li>
+		<li>Things you're currently learning</li>
+	</ul>
+
+	<h2>Get in touch</h2>
+	<p>The best way to reach me is through one of these:</p>
+	<ul>
+		{
+			SOCIAL_LINKS.map(({ label, href }) => (
+				<li>
+					<a href={href}>{label}</a>
+				</li>
+			))
+		}
+	</ul>
+</BaseLayout>

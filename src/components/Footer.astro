@@ -1,0 +1,55 @@
+---
+import { AUTHOR, SOCIAL_LINKS } from '../consts';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+	<div class="inner">
+		<span>© {year} {AUTHOR}</span>
+		<ul>
+			{
+				SOCIAL_LINKS.map(({ label, href }) => (
+					<li>
+						<a href={href}>{label}</a>
+					</li>
+				))
+			}
+			<li><a href="/rss.xml">RSS</a></li>
+		</ul>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		border-top: 1px solid var(--border);
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+
+	.inner {
+		max-width: var(--width);
+		margin: 0 auto;
+		padding: 1.5rem var(--gutter);
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.5rem 1.5rem;
+	}
+
+	ul {
+		display: flex;
+		gap: 1.25rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	a {
+		color: var(--muted);
+	}
+
+	a:hover {
+		color: var(--accent);
+	}
+</style>

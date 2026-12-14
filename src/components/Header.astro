@@ -1,0 +1,73 @@
+---
+import { NAV_LINKS, SITE_TITLE } from '../consts';
+
+const trim = (path: string) => path.replace(/\/$/, '');
+const currentPath = trim(Astro.url.pathname);
+const isActive = (href: string) => currentPath.startsWith(trim(href));
+---
+
+<header class="site-header">
+	<nav aria-label="Main">
+		<a class="site-name" href="/">{SITE_TITLE}</a>
+		<ul class="nav-links">
+			{
+				NAV_LINKS.map(({ label, href }) => (
+					<li>
+						<a href={href} aria-current={isActive(href) ? 'page' : undefined}>
+							{label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+</header>
+
+<style>
+	.site-header {
+		border-bottom: 1px solid var(--border);
+	}
+
+	nav {
+		max-width: var(--width);
+		margin: 0 auto;
+		padding: 1.25rem var(--gutter);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem 1.5rem;
+	}
+
+	.site-name {
+		font-family: var(--font-serif);
+		font-size: 1.25rem;
+		font-weight: 700;
+		color: var(--text);
+		text-decoration: none;
+	}
+
+	.nav-links {
+		display: flex;
+		gap: 1.5rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.nav-links a {
+		color: var(--muted);
+		text-decoration: none;
+		padding-bottom: 2px;
+		border-bottom: 2px solid transparent;
+	}
+
+	.nav-links a:hover {
+		color: var(--text);
+	}
+
+	.nav-links a[aria-current='page'] {
+		color: var(--accent);
+		border-bottom-color: var(--accent);
+	}
+</style>
