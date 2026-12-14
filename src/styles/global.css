@@ -111,8 +111,11 @@ iframe[src*='vimeo.com'] {
 	aspect-ratio: 16 / 9;
 }
 
+/* display: block lets wide tables scroll sideways on phones instead of overflowing the page. */
 table {
-	width: 100%;
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
 	border-collapse: collapse;
 	margin: 0 0 1.5rem;
 	font-size: 0.95rem;
@@ -121,6 +124,7 @@ table {
 th,
 td {
 	text-align: left;
+	vertical-align: top;
 	padding: 0.5rem 0.75rem;
 	border-bottom: 1px solid var(--border);
 }

@@ -1,28 +1,45 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { AUTHOR, SOCIAL_LINKS } from '../consts';
+
+const TOOLS = [
+	'Python',
+	'PyTorch',
+	'NumPy',
+	'Hugging Face',
+	'C++',
+	'Java',
+	'JavaScript',
+	'SQL',
+	'React',
+	'FastAPI',
+	'Git',
+	'GitHub Actions',
+];
 ---
 
 <BaseLayout title="About" description={`About ${AUTHOR}.`}>
 	<h1>About me</h1>
-	<p class="lede">A short line about who you are and what you care about.</p>
+	<p class="lede">CS senior at San Francisco State University, graduating May 2027.</p>
 	<hr />
 
 	<p>
-		Hi! I'm {AUTHOR}. This is placeholder text, so replace it with a few paragraphs about yourself:
-		what you're studying or working on, the kinds of problems you like, and what you're learning
-		right now.
+		Hi, I'm Aksh. I'm into ML systems and LLM inference: making large language models run fast.
+		Right now that mostly means <a href="/projects/nano-infer/">nano-infer</a>, an inference engine
+		I'm writing from scratch in PyTorch and checking against Hugging Face at every step.
+	</p>
+	<p>
+		I also built <a href="/projects/kernelforge/">KernelForge</a>, a loop where LLMs write GPU
+		kernels and cloud GPUs test them, and I was Front-End Lead on <a href="/projects/nautilus/">Nautilus</a>,
+		a seven-person team project.
 	</p>
 
-	<h2>What I'm working with</h2>
-	<ul>
-		<li>Languages you use</li>
-		<li>Frameworks and tools you like</li>
-		<li>Things you're currently learning</li>
+	<h2>Tools</h2>
+	<ul class="tags">
+		{TOOLS.map((tool) => <li>{tool}</li>)}
 	</ul>
 
-	<h2>Get in touch</h2>
-	<p>The best way to reach me is through one of these:</p>
+	<h2>Find me</h2>
 	<ul>
 		{
 			SOCIAL_LINKS.map(({ label, href }) => (

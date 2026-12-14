@@ -1,28 +1,18 @@
 ---
 title: 'Hello, world'
-description: 'Why I made this site and what I plan to write about.'
+description: 'Who I am and what I will be writing about here.'
 pubDate: 2026-12-14
 tags: ['meta']
 ---
 
-This is the first post on my new site. I wanted a quiet corner of the internet to keep track of the things I build and the things I learn while building them.
+I'm Aksh, a CS senior at San Francisco State, graduating in May 2027. Most of my time outside class goes into ML systems: figuring out how to make large language models run fast without getting the answers wrong.
 
-## What to expect
+This site is where I'll keep track of that work.
 
-- Write-ups of projects, including the parts that didn't work
-- Short notes on tools and techniques I find useful
-- The occasional longer essay
+## What I'll write about
 
-## How this site works
-
-Every post is a Markdown file in `src/content/blog/`. To publish a new one, I copy this file, change the frontmatter at the top, write, and push:
-
-```sh
-git add .
-git commit -m "New post"
-git push
-```
-
-> A GitHub Action rebuilds the site and it's live a minute later.
+- Progress on [nano-infer](/projects/nano-infer/), my from-scratch LLM inference engine: KV caching, benchmarks, and later batching and custom kernels
+- What I learn about GPU kernels, Triton and profiling along the way
+- Notes on tools and techniques that turned out to be useful
 
 Thanks for reading!

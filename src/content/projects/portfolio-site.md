@@ -5,7 +5,7 @@ date: 2026-12-14
 tech: ['Astro', 'CSS', 'GitHub Actions']
 repo: 'https://github.com/AkshPatel63/AkshPatel63.github.io'
 link: 'https://akshpatel63.github.io'
-featured: true
+featured: false
 ---
 
 I wanted a personal site that is easy to update and pleasant to read. Posts and projects are plain Markdown files, and the whole thing builds to static HTML with no JavaScript framework.

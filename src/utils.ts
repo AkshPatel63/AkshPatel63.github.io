@@ -6,8 +6,12 @@ export async function getPosts() {
 	return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 
-/** Projects, newest first. */
+/** Projects, featured ones first, then newest first. */
 export async function getProjects() {
 	const projects = await getCollection('projects');
-	return projects.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+	return projects.sort(
+		(a, b) =>
+			Number(b.data.featured) - Number(a.data.featured) ||
+			b.data.date.valueOf() - a.data.date.valueOf(),
+	);
 }

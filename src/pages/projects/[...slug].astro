@@ -23,7 +23,7 @@ const { Content } = await render(project);
 			<h1>{title}</h1>
 			<p class="lede">{description}</p>
 			<p class="meta">
-				<FormattedDate date={date} />
+				<FormattedDate date={date} precision="month" />
 				{link && <a href={link}>Live site ↗</a>}
 				{repo && <a href={repo}>Source code ↗</a>}
 			</p>
