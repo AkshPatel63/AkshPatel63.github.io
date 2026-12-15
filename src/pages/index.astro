@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { AUTHOR, TAGLINE } from '../consts';
+import { AUTHOR, EMAIL, TAGLINE } from '../consts';
 import { getPosts, getProjects } from '../utils';
 
 const recentPosts = (await getPosts()).slice(0, 3);
@@ -14,9 +14,14 @@ const featuredProjects = (await getProjects()).filter((p) => p.data.featured);
 		<h1>Hi, I'm {AUTHOR}.</h1>
 		<p class="lede">{TAGLINE}</p>
 		<p>
-			This is where I share <a href="/projects/">things I've built</a> and <a href="/blog/">things I've written</a>.
-			More <a href="/about/">about me</a>.
+			Right now I'm building <a href="/projects/nano-infer/">nano-infer</a>, an inference engine written
+			from scratch, one measured optimization at a time.
 		</p>
+		<p>
+			I'm looking for new-grad roles in ML systems, inference and AI infrastructure, starting summer 2027.
+			If you work on making models fast, I'd love to talk: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+		</p>
+		<p>When I'm away from the terminal, I'm playing guitar and slowly learning to write my own music.</p>
 	</section>
 
 	{
