@@ -4,8 +4,6 @@ export const AUTHOR = 'Aksh Patel';
 export const SITE_TITLE = AUTHOR;
 export const SITE_DESCRIPTION =
 	'Aksh Patel: CS student at San Francisco State working on ML systems and LLM inference.';
-export const TAGLINE =
-	'CS senior at San Francisco State. I spend most of my time inside the LLM inference stack: how models actually run on GPUs, where the time goes, and how to make them faster.';
 export const EMAIL = 'akshud420@gmail.com';
 
 export const SOCIAL_LINKS = [

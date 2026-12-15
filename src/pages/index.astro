@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { AUTHOR, EMAIL, TAGLINE } from '../consts';
+import { AUTHOR, EMAIL, SOCIAL_LINKS } from '../consts';
 import { getPosts, getProjects } from '../utils';
 
 const recentPosts = (await getPosts()).slice(0, 3);
@@ -12,7 +12,10 @@ const featuredProjects = (await getProjects()).filter((p) => p.data.featured);
 <BaseLayout>
 	<section>
 		<h1>Hi, I'm {AUTHOR}.</h1>
-		<p class="lede">{TAGLINE}</p>
+		<p class="lede">
+			CS senior at San Francisco State. I spend most of my time inside the <strong>LLM inference stack</strong>:
+			how models actually run on GPUs, where the time goes, and how to make them faster.
+		</p>
 		<p>
 			Right now I'm building <a href="/projects/nano-infer/">nano-infer</a>, an inference engine written
 			from scratch, one measured optimization at a time.
@@ -21,7 +24,19 @@ const featuredProjects = (await getProjects()).filter((p) => p.data.featured);
 			I'm looking for new-grad roles in ML systems, inference and AI infrastructure, starting summer 2027.
 			If you work on making models fast, I'd love to talk: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
 		</p>
-		<p>When I'm away from the terminal, I'm playing guitar and slowly learning to write my own music.</p>
+		<p>
+			When I'm away from the terminal, I'm <strong>playing guitar</strong> and slowly learning to write my own
+			music.
+		</p>
+		<ul class="contact" aria-label="Contact">
+			{
+				SOCIAL_LINKS.map(({ label, href }) => (
+					<li>
+						<a href={href}>{label}</a>
+					</li>
+				))
+			}
+		</ul>
 	</section>
 
 	{
@@ -48,3 +63,34 @@ const featuredProjects = (await getProjects()).filter((p) => p.data.featured);
 		<PostList posts={recentPosts} />
 	</section>
 </BaseLayout>
+
+<style>
+	.lede strong {
+		color: var(--text);
+		font-weight: 600;
+	}
+
+	.contact {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		list-style: none;
+		padding: 0;
+	}
+
+	.contact a {
+		display: inline-block;
+		padding: 0.3rem 1rem;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		background: var(--bg-card);
+		color: var(--text);
+		font-size: 0.95rem;
+		text-decoration: none;
+	}
+
+	.contact a:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+</style>
