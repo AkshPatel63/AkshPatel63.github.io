@@ -13,6 +13,7 @@ export const SOCIAL_LINKS = [
 ];
 
 export const NAV_LINKS = [
+	{ label: 'Home', href: '/' },
 	{ label: 'Projects', href: '/projects/' },
 	{ label: 'Blog', href: '/blog/' },
 ];

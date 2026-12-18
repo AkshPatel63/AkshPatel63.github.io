@@ -3,7 +3,9 @@ import { NAV_LINKS, SITE_TITLE } from '../consts';
 
 const trim = (path: string) => path.replace(/\/$/, '');
 const currentPath = trim(Astro.url.pathname);
-const isActive = (href: string) => currentPath.startsWith(trim(href));
+// Home ('/' trims to '') would prefix-match every page, so it only counts on an exact match.
+const isActive = (href: string) =>
+	href === '/' ? currentPath === '' : currentPath.startsWith(trim(href));
 ---
 
 <header class="site-header">
