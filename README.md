@@ -50,9 +50,9 @@ Images go in `public/images/` and are referenced as `/images/name.png`.
 
 ## Customizing
 
-- Name, tagline, nav and social links: `src/consts.ts`
+- Name, email, nav and social links: `src/consts.ts`
 - Colors and fonts: the variables at the top of `src/styles/global.css`
-- About page: `src/pages/about.astro`
+- Home page intro: `src/pages/index.astro`
 
 ## Deploying
 
